@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>學測地理衝刺卡</title>
+<meta name="description" content="學測地理總複習：間隔重複閃卡、學測風格測驗、錯題本。">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="地理衝刺">
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1f2933; --muted:#667085; --line:#e4e2db;
+  --brand:#0f766e; --brand-soft:#d7efeb; --bad:#c2410c; --bad-soft:#fde7dc;
+  --mid:#b7791f; --mid-soft:#fbefd5; --good:#15803d; --good-soft:#dcf2e2;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111416; --panel:#1b2023; --ink:#e7eaec; --muted:#98a2ab; --line:#2c3337;
+    --brand:#2dd4bf; --brand-soft:#123a36; --bad:#fb923c; --bad-soft:#3d2216;
+    --mid:#facc15; --mid-soft:#3a3214; --good:#4ade80; --good-soft:#163221; --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+a.muted{color:var(--muted)}
+#app{max-width:640px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
+h1{font-size:1.35rem;margin:4px 0 12px}
+h2{font-size:1.05rem;margin:22px 0 8px;color:var(--muted);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.grow{flex:1}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;text-align:center}
+.stat b{display:block;font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--panel);
+  border-radius:12px;padding:12px 16px;cursor:pointer;min-height:48px;font-weight:600;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#062b27}}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:transparent}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.chlist .ch{display:block;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.chlist .ch:last-child{border-bottom:0}
+.chlist{padding:0;overflow:hidden}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+/* flashcard */
+.flash{min-height:300px;display:flex;flex-direction:column;cursor:pointer;user-select:none}
+.flash .q{font-size:1.3rem;font-weight:700;margin:18px 0;flex:1;display:flex;align-items:center}
+.flash .a{font-size:1.12rem;border-top:1px dashed var(--line);padding-top:14px;white-space:pre-wrap}
+.flash .tip{margin-top:12px;background:var(--mid-soft);border-radius:10px;padding:10px 12px;font-size:.95rem;white-space:pre-wrap}
+.hint{text-align:center;color:var(--muted);font-size:.85rem}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.rate .btn{flex-direction:column;gap:0;padding:10px 6px}
+.rate .btn small{font-weight:400;font-size:.75rem;opacity:.8}
+.r0{background:var(--bad-soft)!important;border-color:transparent!important;color:var(--bad)}
+.r1{background:var(--mid-soft)!important;border-color:transparent!important;color:var(--mid)}
+.r2{background:var(--good-soft)!important;border-color:transparent!important;color:var(--good)}
+/* quiz */
+.stem{font-size:1.1rem;font-weight:600;white-space:pre-wrap}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;justify-content:flex-start;font-weight:500;line-height:1.45}
+.opt .k{display:inline-flex;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center;flex:none;font-size:.85rem;margin-right:6px}
+.opt.ok{background:var(--good-soft);border-color:var(--good)}
+.opt.no{background:var(--bad-soft);border-color:var(--bad)}
+.feedback{margin-top:14px;border-radius:12px;padding:12px 14px;white-space:pre-wrap}
+.feedback.ok{background:var(--good-soft)}
+.feedback.no{background:var(--bad-soft)}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:46px}
+textarea{min-height:140px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+.match-row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;align-items:center;margin-top:8px}
+.match-row.ok select{border-color:var(--good);background:var(--good-soft)}
+.match-row.no select{border-color:var(--bad);background:var(--bad-soft)}
+.browse .item{padding:12px 0;border-bottom:1px solid var(--line)}
+.browse .item:last-child{border-bottom:0}
+.browse .ans{margin-top:4px;white-space:pre-wrap}
+.browse.hide .ans{filter:blur(6px);cursor:pointer}
+.browse .ans.show{filter:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.top .back{min-height:40px;padding:6px 12px}
+.progress-txt{font-variant-numeric:tabular-nums}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:640px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;padding:8px 0 6px;text-decoration:none;color:var(--muted);font-size:.72rem;gap:2px}
+nav.tabs a .ic{font-size:1.25rem;line-height:1}
+nav.tabs a.on{color:var(--brand);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:.9rem;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+kbd{font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.kb{display:none}
+@media (hover:hover) and (pointer:fine){.kb{display:inline}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs"><div class="in">
+  <a href="#/" data-tab="home"><span class="ic">🏠</span>首頁</a>
+  <a href="#/review" data-tab="review"><span class="ic">🃏</span>複習</a>
+  <a href="#/quiz" data-tab="quiz"><span class="ic">📝</span>測驗</a>
+  <a href="#/wrong" data-tab="wrong"><span class="ic">📕</span>錯題本</a>
+  <a href="#/settings" data-tab="settings"><span class="ic">⚙️</span>設定</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script src="data/cards.js"></script>
+<script>
+"use strict";
+(function(){
+const DATA = window.DATA || {chapters:[],cards:[],questions:[]};
+const KEY = 'gsatgeo.v1';
+const DAY = 86400000;
+const INTERVALS = [0,1,2,4,7,15];          // days for box 0..5
+const MASTER_BOX = 3;
+const MINE = {id:'mine', name:'我的卡片', group:'自訂'};
+
+/* ---------- state ---------- */
+function defaults(){
+  return {cards:{}, qs:{}, custom:[], log:{}, newLog:{}, streak:{last:null,days:0},
+          settings:{examDate:'2027-01-15', dailyNew:30}};
+}
+function load(){
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if(s){ const d = defaults(); const m = Object.assign(d, s); m.settings = Object.assign(defaults().settings, s.settings||{}); return m; }
+  }catch(e){}
+  return defaults();
+}
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('儲存失敗：瀏覽器空間不足或為私密模式'); } }
+
+/* ---------- helpers ---------- */
+const $app = document.getElementById('app');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ymd(d){ d = d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function startOfDay(offset){ const d = new Date(); d.setHours(0,0,0,0); return d.getTime() + (offset||0)*DAY; }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pct(n,d){ return d ? Math.round(n/d*100) : 0; }
+let toastT;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1800); }
+
+function chapters(){ const c = DATA.chapters.slice(); if(S.custom.some(x=>x.ch==='mine')) c.push(MINE); return c; }
+function chName(id){ const c = chapters().find(x=>x.id===id); return c ? c.name : id; }
+function allCards(){ return DATA.cards.concat(S.custom); }
+let cardIndex=null, qIndex=null;
+function cardById(id){ if(!cardIndex||cardIndex.size!==allCards().length){ cardIndex=new Map(allCards().map(c=>[c.id,c])); } return cardIndex.get(id); }
+function qById(id){ if(!qIndex){ qIndex=new Map(DATA.questions.map(q=>[q.id,q])); } return qIndex.get(id); }
+function cardsOf(ch){ return allCards().filter(c=>c.ch===ch); }
+function qsOf(ch){ return DATA.questions.filter(q=>q.ch===ch); }
+function cs(id){ return S.cards[id]; }
+
+function logActivity(){
+  const t = ymd();
+  S.log[t] = (S.log[t]||0)+1;
+  if(S.streak.last !== t){
+    const y = ymd(new Date(Date.now()-DAY));
+    S.streak.days = (S.streak.last===y) ? S.streak.days+1 : 1;
+    S.streak.last = t;
+  }
+}
+function streakDays(){ const t=ymd(), y=ymd(new Date(Date.now()-DAY)); return (S.streak.last===t||S.streak.last===y) ? S.streak.days : 0; }
+function daysLeft(){ const e = new Date(S.settings.examDate+'T00:00:00'); return Math.max(0, Math.ceil((e - startOfDay())/DAY)); }
+
+/* ---------- SRS ---------- */
+function intervalLabel(id, r){
+  const c = cs(id) || {box:0};
+  if(r===0) return '再一次';
+  if(r===1) return '明天';
+  const nb = Math.min(5, (c.box||0) + (c.reps ? 1 : 2));
+  const d = INTERVALS[nb]; return d===1 ? '明天' : d+'天後';
+}
+function rateCard(id, r){
+  const c = S.cards[id] || {box:0, reps:0, lapses:0, due:0};
+  const first = !c.reps;
+  if(first){ const t=ymd(); S.newLog[t]=(S.newLog[t]||0)+1; }
+  c.reps++; c.last = Date.now();
+  if(r===0){ c.box=0; c.lapses=(c.lapses||0)+1; c.due=Date.now()+60000; c.wb=true; c.wbs=0; }
+  else if(r===1){ c.box=Math.max(1, c.box===0&&!first?1:c.box); c.due=startOfDay(1); if(c.wb) c.wbs=0; }
+  else {
+    c.box = Math.min(5, c.box + (first?2:1)); c.due = startOfDay(INTERVALS[c.box]);
+    if(c.wb){ c.wbs=(c.wbs||0)+1; if(c.wbs>=3){ c.wb=false; c.wbs=0; } }
+  }
+  S.cards[id]=c; logActivity(); save();
+}
+function dueCards(ch){
+  const now = Date.now();
+  return allCards().filter(c => (!ch||c.ch===ch) && cs(c.id) && cs(c.id).reps && cs(c.id).due<=now)
+    .sort((a,b)=>cs(a.id).box-cs(b.id).box || cs(a.id).due-cs(b.id).due);
+}
+function newCards(ch){ return allCards().filter(c => (!ch||c.ch===ch) && !(cs(c.id)&&cs(c.id).reps)); }
+function newLeftToday(){ return Math.max(0, (+S.settings.dailyNew||0) - (S.newLog[ymd()]||0)); }
+
+/* ---------- question records ---------- */
+function recordQ(id, ok){
+  const r = S.qs[id] || {r:0,w:0,streak:0};
+  if(ok){ r.r++; r.streak++; if(r.wb){ r.wbs=(r.wbs||0)+1; if(r.wbs>=3){ r.wb=false; r.wbs=0; } } }
+  else { r.w++; r.streak=0; r.wb=true; r.wbs=0; }
+  S.qs[id]=r; logActivity(); save();
+}
+
+/* ---------- stats ---------- */
+function chStats(ch){
+  const cards = cardsOf(ch), qs = qsOf(ch);
+  let seen=0, mastered=0, r=0, w=0;
+  cards.forEach(c=>{ const s=cs(c.id); if(s&&s.reps){ seen++; if(s.box>=MASTER_BOX) mastered++; } });
+  qs.forEach(q=>{ const s=S.qs[q.id]; if(s){ r+=s.r; w+=s.w; } });
+  return {total:cards.length, seen, mastered, qTotal:qs.length, r, w, acc: (r+w)?r/(r+w):null};
+}
+function weakest(){
+  return chapters().map(c=>{ const s=chStats(c.id);
+      if(!s.seen && s.acc===null) return null;
+      const lapses = cardsOf(c.id).reduce((n,x)=>n+((cs(x.id)&&cs(x.id).lapses)||0),0);
+      const mast = s.seen ? s.mastered/s.seen : 0;
+      const score = (s.acc===null ? mast : (mast+s.acc)/2) - Math.min(.3, lapses*0.01);
+      return {c, s, score}; })
+    .filter(Boolean).sort((a,b)=>a.score-b.score).slice(0,5);
+}
+function wrongCards(){ return allCards().filter(c=>cs(c.id)&&cs(c.id).wb); }
+function wrongQs(){ return DATA.questions.filter(q=>S.qs[q.id]&&S.qs[q.id].wb); }
+
+/* ---------- views ---------- */
+let session = null;   // flashcard session
+let quiz = null;      // quiz session
+
+function setTab(t){ document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===t)); }
+function topBar(title, back){ return `<div class="top"><a class="btn ghost back" href="${back||'#/'}">‹ 返回</a><h1 style="margin:0" class="grow">${esc(title)}</h1></div>`; }
+
+function viewHome(){
+  setTab('home');
+  const all = allCards(); let seen=0, mastered=0;
+  all.forEach(c=>{ const s=cs(c.id); if(s&&s.reps){ seen++; if(s.box>=MASTER_BOX) mastered++; } });
+  const due = dueCards().length, nl = Math.min(newLeftToday(), newCards().length);
+  const dl = daysLeft(); const unseen = all.length-seen;
+  const suggest = dl ? Math.ceil(unseen/Math.max(1,dl-3)) : unseen;
+  const w = weakest();
+  const groups = {};
+  chapters().forEach(c=>{ (groups[c.group]=groups[c.group]||[]).push(c); });
+  let html = `<h1>學測地理衝刺卡</h1>
+  <div class="stats">
+    <div class="stat"><b>${dl}</b><span>距學測（天）</span></div>
+    <div class="stat"><b>${due+nl}</b><span>今日待複習</span></div>
+    <div class="stat"><b>${streakDays()}</b><span>連續天數 🔥</span></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+    <div class="row between small"><span>整體熟練度（${mastered}/${all.length} 張已熟）</span><span class="muted">已看過 ${seen}</span></div>
+    <div class="bar" style="margin:8px 0 12px"><i style="width:${pct(mastered,all.length)}%"></i></div>
+    <a class="btn primary block" href="#/review/today">開始今日複習（到期 ${due}・新卡 ${nl}）</a>
+    ${unseen ? `<p class="small muted" style="margin:10px 0 0">還有 ${unseen} 張沒看過；照進度建議每日新卡約 ${suggest} 張（設定可調，目前 ${S.settings.dailyNew}）。</p>`:''}
+  </div>
+  <input type="text" id="search" placeholder="🔍 搜尋關鍵字（如：焚風、屠能、柯本）" oninput="A.search(this.value)">
+  <div id="searchres"></div>`;
+  if(w.length){
+    html += `<h2>最需要加強</h2><div class="panel chlist">` + w.map(x=>`
+      <a class="ch" href="#/chapter/${x.c.id}"><div class="row between"><b>${esc(x.c.name)}</b>
+      <span class="small muted">熟 ${pct(x.s.mastered,x.s.total)}%${x.s.acc!==null?`・答對 ${Math.round(x.s.acc*100)}%`:''}</span></div></a>`).join('') + `</div>`;
+  }
+  for(const g in groups){
+    html += `<h2>${esc(g)}</h2><div class="panel chlist">` + groups[g].map(c=>{
+      const s = chStats(c.id); const d = dueCards(c.id).length;
+      return `<a class="ch" href="#/chapter/${c.id}">
+        <div class="row between"><b>${esc(c.name)}</b><span class="small muted">${s.mastered}/${s.total}${d?` ・<span class="tag">到期 ${d}</span>`:''}</span></div>
+        <div class="bar" style="margin-top:6px"><i style="width:${pct(s.mastered,s.total)}%"></i></div></a>`; }).join('') + `</div>`;
+  }
+  $app.innerHTML = html;
+}
+
+function search(q){
+  const box = document.getElementById('searchres'); q = q.trim();
+  if(!q){ box.innerHTML=''; return; }
+  const hits = allCards().filter(c=>(c.q+c.a+(c.tip||'')).includes(q)).slice(0,30);
+  box.innerHTML = `<div class="panel browse" style="margin-top:10px">${hits.length?hits.map(c=>`
+    <div class="item"><span class="tag">${esc(chName(c.ch))}</span> <b>${esc(c.q)}</b><div class="ans">${esc(c.a)}</div>${c.tip?`<div class="small muted">💡 ${esc(c.tip)}</div>`:''}</div>`).join(''):'<span class="muted">找不到符合的卡片</span>'}</div>`;
+}
+
+function viewChapter(ch){
+  setTab('home');
+  const s = chStats(ch), d = dueCards(ch).length, n = newCards(ch).length;
+  $app.innerHTML = topBar(chName(ch)) + `
+  <div class="stats">
+    <div class="stat"><b>${s.mastered}/${s.total}</b><span>已熟卡片</span></div>
+    <div class="stat"><b>${d}</b><span>到期</span></div>
+    <div class="stat"><b>${s.acc===null?'—':Math.round(s.acc*100)+'%'}</b><span>測驗答對率</span></div>
+  </div>
+  <div class="opts" style="margin-top:14px">
+    <a class="btn primary block" href="#/review/ch/${ch}">🃏 閃卡複習本章（${s.total} 張，弱的優先）</a>
+    ${s.qTotal?`<a class="btn block" href="#/quiz/ch/${ch}">📝 本章小考（${Math.min(10,s.qTotal)} 題）</a>`:''}
+    <a class="btn block" href="#/browse/${ch}">📖 快速瀏覽重點（遮答案自測）</a>
+  </div>
+  <p class="small muted">未看過 ${n} 張。熟練＝連續答「會了」到第 ${MASTER_BOX} 盒（間隔 ${INTERVALS[MASTER_BOX]} 天以上）。</p>`;
+}
+
+function viewBrowse(ch){
+  setTab('home');
+  const cards = cardsOf(ch);
+  $app.innerHTML = topBar(chName(ch)+'・瀏覽', '#/chapter/'+ch) + `
+  <div class="row" style="margin-bottom:10px"><label class="row small"><input type="checkbox" id="hideAns" onchange="A.toggleHide(this.checked)"> 遮住答案（點一下才顯示）</label></div>
+  <div class="panel browse" id="browse">${cards.map(c=>{ const st=cs(c.id);
+    return `<div class="item"><div class="row between"><b>${esc(c.q)}</b>${st&&st.wb?'<span class="tag bad">錯題</span>':''}</div>
+    <div class="ans" onclick="this.classList.add('show')">${esc(c.a)}</div>
+    ${c.tip?`<div class="small muted">💡 ${esc(c.tip)}</div>`:''}
+    ${c.my?`<button class="btn ghost small" style="min-height:32px;padding:2px 10px;margin-top:4px" onclick="A.delCustom('${esc(c.id)}')">刪除這張</button>`:''}</div>`; }).join('')}</div>`;
+}
+
+/* ----- flashcard session ----- */
+function startReview(mode, ch){
+  let ids;
+  if(mode==='today'){
+    const due = dueCards().map(c=>c.id);
+    const nw = newCards().slice(0, newLeftToday()).map(c=>c.id);
+    ids = due.concat(nw);
+  } else if(mode==='ch'){
+    const cards = cardsOf(ch);
+    const score = c => { const s=cs(c.id); if(!s||!s.reps) return 1.5; return s.box - (s.due<=Date.now()?1:0); };
+    ids = shuffle(cards).sort((a,b)=>score(a)-score(b)).map(c=>c.id);
+  } else if(mode==='wrong'){
+    ids = shuffle(wrongCards()).map(c=>c.id);
+  } else if(mode==='more'){
+    ids = newCards().slice(0, 10).map(c=>c.id);
+  }
+  session = {mode, ch, queue:ids, flipped:false, done:0, again:0, total:ids.length, stats:[0,0,0]};
+}
+function viewReview(){
+  setTab('review');
+  if(!session){
+    const due = dueCards().length, nl = Math.min(newLeftToday(), newCards().length), wc = wrongCards().length;
+    $app.innerHTML = `<h1>閃卡複習</h1>
+    <div class="opts">
+      <a class="btn primary block" href="#/review/today">今日複習（到期 ${due}・新卡 ${nl}）</a>
+      <a class="btn block" href="#/review/wrong" ${wc?'':'disabled'}>只練錯題卡（${wc}）</a>
+      <a class="btn block" href="#/review/more" ${newCards().length?'':'disabled'}>再多學 10 張新卡</a>
+    </div>
+    <h2>依章節</h2><div class="panel chlist">${chapters().map(c=>`<a class="ch" href="#/review/ch/${c.id}"><div class="row between"><b>${esc(c.name)}</b><span class="small muted">${cardsOf(c.id).length} 張</span></div></a>`).join('')}</div>
+    <p class="small muted">操作：點卡片翻面 → 誠實自評。<span class="kb">鍵盤：<kbd>空白</kbd> 翻面、<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 評分。</span>「不會」的卡會在幾張後再出現，直到你答「模糊」或「會了」。</p>`;
+    return;
+  }
+  if(!session.queue.length){
+    const [a,b,c] = session.stats;
+    $app.innerHTML = `<h1>完成 🎉</h1><div class="panel">
+      <p>這輪複習了 <b>${session.done}</b> 次（${session.total} 張卡）。</p>
+      <div class="stats"><div class="stat"><b style="color:var(--bad)">${a}</b><span>不會</span></div><div class="stat"><b style="color:var(--mid)">${b}</b><span>模糊</span></div><div class="stat"><b style="color:var(--good)">${c}</b><span>會了</span></div></div>
+      </div><div class="opts">
+      ${session.ch && qsOf(session.ch).length ? `<a class="btn primary block" href="#/quiz/ch/${session.ch}">用本章小考驗證</a>`:`<a class="btn primary block" href="#/quiz/mock">用模擬測驗驗證</a>`}
+      <a class="btn block" href="#/" onclick="A.endSession()">回首頁</a></div>`;
+    return;
+  }
+  const c = cardById(session.queue[0]);
+  if(!c){ session.queue.shift(); return viewReview(); }
+  const st = cs(c.id);
+  const label = !st||!st.reps ? '<span class="tag">新卡</span>' : (st.wb?'<span class="tag bad">錯題</span>':`<span class="tag">第 ${st.box} 盒</span>`);
+  $app.innerHTML = `<div class="row between small muted" style="margin-bottom:8px">
+      <a href="#/review" onclick="A.endSession()" class="muted">✕ 結束</a>
+      <span class="progress-txt">剩 ${session.queue.length} 張・已複習 ${session.done}</span></div>
+    <div class="panel flash" onclick="A.flip()">
+      <div class="row between small"><span class="muted">${esc(chName(c.ch))}</span>${label}</div>
+      <div class="q">${esc(c.q)}</div>
+      ${session.flipped ? `<div class="a">${esc(c.a)}</div>${c.tip?`<div class="tip">💡 ${esc(c.tip)}</div>`:''}` : `<div class="hint">先在心裡回答，再點一下看答案</div>`}
+    </div>
+    ${session.flipped ? `<div class="rate">
+      <button class="btn r0" onclick="A.rate(0)">不會<small>${intervalLabel(c.id,0)}</small></button>
+      <button class="btn r1" onclick="A.rate(1)">模糊<small>${intervalLabel(c.id,1)}</small></button>
+      <button class="btn r2" onclick="A.rate(2)">會了<small>${intervalLabel(c.id,2)}</small></button></div>`
+      : `<button class="btn primary block" style="margin-top:12px" onclick="A.flip()">看答案</button>`}`;
+}
+function flip(){ if(session && session.queue.length){ session.flipped = !session.flipped; viewReview(); } }
+function rate(r){
+  if(!session||!session.flipped) return;
+  const id = session.queue.shift();
+  rateCard(id, r); session.done++; session.stats[r]++;
+  if(r===0){ session.queue.splice(Math.min(session.queue.length, 3), 0, id); }
+  session.flipped = false; viewReview();
+}
+
+/* ----- quiz ----- */
+function startQuiz(mode, ch){
+  let pool, n=10;
+  if(mode==='ch') pool = qsOf(ch);
+  else if(mode==='mock'){ pool = DATA.questions; n=20; }
+  else if(mode==='wrong'){ pool = wrongQs(); n=pool.length; }
+  else if(mode==='retry'){ pool = quiz ? quiz.answers.filter(a=>!a.ok).map(a=>qById(a.id)) : []; n=pool.length; }
+  // weight toward questions not yet answered correctly
+  const w = q => { const s=S.qs[q.id]; return (s ? (s.wb?0:s.streak) : 0.5) + Math.random()*1.5; };
+  const qs = pool.slice().sort((a,b)=>w(a)-w(b)).slice(0,n);
+  quiz = {mode, ch, qs:shuffle(qs).map(q=>q.id), i:0, answers:[], answered:null, start:Date.now(), timed:mode==='mock'};
+}
+function viewQuizHome(){
+  setTab('quiz');
+  const wq = wrongQs().length;
+  $app.innerHTML = `<h1>測驗驗證</h1>
+  <div class="opts">
+    <a class="btn primary block" href="#/quiz/mock">全範圍模擬（20 題・計時）</a>
+    <a class="btn block" href="#/quiz/wrong" ${wq?'':'disabled'}>錯題重練（${wq} 題）</a>
+  </div>
+  <h2>章節小考</h2><div class="panel chlist">${DATA.chapters.map(c=>{ const s=chStats(c.id);
+    return `<a class="ch" href="#/quiz/ch/${c.id}"><div class="row between"><b>${esc(c.name)}</b><span class="small muted">${s.qTotal} 題${s.acc!==null?`・答對 ${Math.round(s.acc*100)}%`:''}</span></div></a>`; }).join('')}</div>
+  <p class="small muted">答錯的題目自動進錯題本，之後連續答對 3 次才會移出。</p>`;
+}
+const norm = s => String(s).normalize('NFKC').replace(/[\s「」『』（）()。，、,.．:：;；!！?？]/g,'').toLowerCase();
+const KEYS = 'ABCD';
+function viewQuiz(){
+  setTab('quiz');
+  if(!quiz) return viewQuizHome();
+  if(quiz.i >= quiz.qs.length) return viewQuizResult();
+  const q = qById(quiz.qs[quiz.i]); const ans = quiz.answered;
+  const elapsed = Math.floor((Date.now()-quiz.start)/1000);
+  let body = '';
+  if(q.type==='mc'){
+    body = `<div class="opts">${q.options.map((o,i)=>{
+      let cls=''; if(ans){ if(i===q.answer) cls='ok'; else if(i===ans.pick) cls='no'; }
+      return `<button class="btn opt ${cls}" ${ans?'disabled style="opacity:1"':''} onclick="A.answer(${i})"><span class="k">${KEYS[i]}</span><span>${esc(o)}</span></button>`; }).join('')}</div>`;
+  } else if(q.type==='tf'){
+    body = `<div class="opts" style="grid-template-columns:1fr 1fr">${[true,false].map(v=>{
+      let cls=''; if(ans){ if(v===q.answer) cls='ok'; else if(v===ans.pick) cls='no'; }
+      return `<button class="btn opt ${cls}" style="justify-content:center;font-size:1.3rem;opacity:1" ${ans?'disabled':''} onclick="A.answer(${v})">${v?'⭕ 對':'❌ 錯'}</button>`; }).join('')}</div>`;
+  } else if(q.type==='fill'){
+    body = `<div class="opts"><input type="text" id="fillin" placeholder="輸入答案" ${ans?'disabled':''} value="${ans?esc(ans.pick):''}" onkeydown="if(event.key==='Enter'){event.preventDefault();A.answerFill()}">
+      ${ans?'':`<button class="btn primary block" onclick="A.answerFill()">送出</button>`}</div>`;
+  } else if(q.type==='match'){
+    if(!quiz.rights) quiz.rights = shuffle(q.pairs.map(p=>p[1]));
+    body = `<div style="margin-top:10px">${q.pairs.map((p,i)=>{
+      const pick = ans ? ans.pick[i] : '';
+      const cls = ans ? (pick===p[1]?'ok':'no') : '';
+      return `<div class="match-row ${cls}"><div>${esc(p[0])}</div><select id="m${i}" ${ans?'disabled':''}>
+        <option value="">— 選擇 —</option>${quiz.rights.map(r=>`<option ${pick===r?'selected':''}>${esc(r)}</option>`).join('')}</select></div>`; }).join('')}
+      ${ans?'':`<button class="btn primary block" style="margin-top:12px" onclick="A.answerMatch()">送出</button>`}</div>`;
+  }
+  let fb = '';
+  if(ans){
+    let correctTxt = '';
+    if(q.type==='fill') correctTxt = '正確答案：'+q.answer[0];
+    if(q.type==='match') correctTxt = '正確配對：\n'+q.pairs.map(p=>p[0]+' → '+p[1]).join('\n');
+    fb = `<div class="feedback ${ans.ok?'ok':'no'}"><b>${ans.ok?'✅ 答對了':'❌ 答錯了'}</b>${correctTxt&&!ans.ok?'\n'+esc(correctTxt):''}${q.explain?'\n'+esc(q.explain):''}</div>
+      ${q.type==='fill'&&!ans.ok?`<button class="btn ghost block small" style="margin-top:8px" onclick="A.override()">我的答案其實意思相同，算我對</button>`:''}
+      <button class="btn primary block" style="margin-top:12px" onclick="A.next()" id="nextBtn">${quiz.i+1<quiz.qs.length?'下一題':'看結果'} <span class="kb"><kbd>Enter</kbd></span></button>`;
+  }
+  $app.innerHTML = `<div class="row between small muted" style="margin-bottom:8px">
+      <a href="#/quiz" onclick="A.endQuiz()" class="muted">✕ 結束</a>
+      <span class="progress-txt">${quiz.i+1}/${quiz.qs.length}${quiz.timed?` ・ ⏱ <span id="timer">${fmtT(elapsed)}</span>`:''}</span></div>
+    <div class="bar" style="margin-bottom:12px"><i style="width:${pct(quiz.i,quiz.qs.length)}%"></i></div>
+    <div class="panel"><div class="small muted" style="margin-bottom:6px">${esc(chName(q.ch))}・${({mc:'選擇',tf:'是非',fill:'填空',match:'配對'})[q.type]}</div>
+      <div class="stem">${esc(q.stem)}</div>${body}${fb}</div>`;
+  if(q.type==='fill' && !ans){ const el=document.getElementById('fillin'); el && el.focus(); }
+}
+const fmtT = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+setInterval(()=>{ const t=document.getElementById('timer'); if(t&&quiz) t.textContent=fmtT(Math.floor((Date.now()-quiz.start)/1000)); },1000);
+function settle(ok, pick){
+  const q = qById(quiz.qs[quiz.i]);
+  quiz.answered = {ok, pick};
+  quiz.answers.push({id:q.id, ok});
+  recordQ(q.id, ok); viewQuiz();
+  const nb=document.getElementById('nextBtn'); nb && nb.scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+function answer(v){ if(!quiz||quiz.answered) return; const q=qById(quiz.qs[quiz.i]); settle(v===q.answer, v); }
+function answerFill(){
+  if(!quiz||quiz.answered) return; const q=qById(quiz.qs[quiz.i]);
+  const v = document.getElementById('fillin').value; if(!v.trim()) return toast('請先輸入答案');
+  settle(q.answer.some(a=>norm(a)===norm(v)), v);
+}
+function answerMatch(){
+  if(!quiz||quiz.answered) return; const q=qById(quiz.qs[quiz.i]);
+  const picks = q.pairs.map((p,i)=>document.getElementById('m'+i).value);
+  if(picks.some(p=>!p)) return toast('還有沒配對的項目');
+  settle(picks.every((p,i)=>p===q.pairs[i][1]), picks);
+}
+function override(){
+  const a = quiz.answers[quiz.answers.length-1]; const r = S.qs[a.id];
+  a.ok = true; quiz.answered.ok = true;
+  if(r){ r.w=Math.max(0,r.w-1); r.r++; r.streak=1; r.wb=false; r.wbs=0; save(); }
+  viewQuiz();
+}
+function next(){ if(!quiz||!quiz.answered) return; quiz.i++; quiz.answered=null; quiz.rights=null; viewQuiz(); window.scrollTo(0,0); }
+function viewQuizResult(){
+  const ok = quiz.answers.filter(a=>a.ok).length, n = quiz.answers.length;
+  const secs = Math.floor((Date.now()-quiz.start)/1000);
+  const wrong = quiz.answers.filter(a=>!a.ok).map(a=>qById(a.id));
+  const p = pct(ok,n);
+  $app.innerHTML = `<h1>測驗結果</h1>
+  <div class="panel" style="text-align:center">
+    <div style="font-size:3rem;font-weight:800;color:${p>=80?'var(--good)':p>=60?'var(--mid)':'var(--bad)'}">${p}%</div>
+    <div>答對 ${ok} / ${n} 題${quiz.timed?`・用時 ${fmtT(secs)}`:''}</div>
+    <div class="small muted" style="margin-top:6px">${p>=80?'很穩！隔幾天再測一次確認記住了。':p>=60?'還有漏洞，先複習錯題相關的卡片。':'建議回到閃卡把本章再刷一輪。'}</div>
+  </div>
+  <div class="opts">
+    ${wrong.length?`<a class="btn primary block" href="#/quiz/retry">錯的 ${wrong.length} 題馬上再做一次</a>`:''}
+    ${quiz.ch?`<a class="btn block" href="#/review/ch/${quiz.ch}">回去刷本章閃卡</a>`:''}
+    <a class="btn block" href="#/quiz" onclick="A.endQuiz()">回測驗首頁</a>
+  </div>
+  ${wrong.length?`<h2>錯題詳解</h2>`+wrong.map(q=>`<div class="panel"><div class="small muted">${esc(chName(q.ch))}</div><div class="stem">${esc(q.stem)}</div>
+    <div class="feedback ok"><b>答案：</b>${esc(answerText(q))}${q.explain?'\n'+esc(q.explain):''}</div></div>`).join(''):''}`;
+}
+function answerText(q){
+  if(q.type==='mc') return KEYS[q.answer]+'. '+q.options[q.answer];
+  if(q.type==='tf') return q.answer?'對':'錯';
+  if(q.type==='fill') return q.answer.join(' / ');
+  if(q.type==='match') return q.pairs.map(p=>p[0]+' → '+p[1]).join('；');
+  return '';
+}
+
+/* ----- wrong book ----- */
+function viewWrong(){
+  setTab('wrong');
+  const wc = wrongCards(), wq = wrongQs();
+  $app.innerHTML = `<h1>錯題本</h1>
+  <div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b>${wc.length}</b><span>錯題卡片</span></div><div class="stat"><b>${wq.length}</b><span>錯題測驗題</span></div></div>
+  <div class="opts" style="margin-top:12px">
+    <a class="btn primary block" href="#/review/wrong" ${wc.length?'':'disabled'}>刷錯題卡片</a>
+    <a class="btn block" href="#/quiz/wrong" ${wq.length?'':'disabled'}>重做錯題測驗</a>
+  </div>
+  <p class="small muted">自評「不會」或測驗答錯就會收進來；之後連續答對 3 次自動移出。</p>
+  ${wc.length?`<h2>卡片</h2><div class="panel browse">${wc.sort((a,b)=>(cs(b.id).lapses||0)-(cs(a.id).lapses||0)).map(c=>`
+    <div class="item"><div class="row between"><b>${esc(c.q)}</b><span class="small muted">錯 ${cs(c.id).lapses||0} 次・連對 ${cs(c.id).wbs||0}/3</span></div>
+    <div class="ans">${esc(c.a)}</div>${c.tip?`<div class="small muted">💡 ${esc(c.tip)}</div>`:''}</div>`).join('')}</div>`:''}
+  ${wq.length?`<h2>測驗題</h2><div class="panel browse">${wq.map(q=>`
+    <div class="item"><div class="small muted">${esc(chName(q.ch))}・錯 ${S.qs[q.id].w} 次・連對 ${S.qs[q.id].wbs||0}/3</div><b>${esc(q.stem)}</b>
+    <div class="ans">答案：${esc(answerText(q))}</div></div>`).join('')}</div>`:''}`;
+}
+
+/* ----- settings / import ----- */
+function viewSettings(){
+  setTab('settings');
+  const chOpts = chapters().filter(c=>c.id!=='mine').map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  $app.innerHTML = `<h1>設定與匯入</h1>
+  <div class="panel">
+    <label class="small muted">學測日期（倒數用）</label>
+    <input type="date" value="${esc(S.settings.examDate)}" onchange="A.set('examDate',this.value)">
+    <label class="small muted" style="display:block;margin-top:10px">每日新卡數</label>
+    <input type="number" min="0" max="200" value="${esc(S.settings.dailyNew)}" onchange="A.set('dailyNew',Math.max(0,parseInt(this.value)||0))">
+  </div>
+  <h2>新增一張自己的卡片</h2>
+  <div class="panel opts" style="margin-top:0">
+    <select id="nc_ch"><option value="mine">我的卡片</option>${chOpts}</select>
+    <input type="text" id="nc_q" placeholder="正面（問題／關鍵詞）">
+    <input type="text" id="nc_a" placeholder="背面（答案）">
+    <input type="text" id="nc_t" placeholder="口訣或提醒（可空白）">
+    <button class="btn primary block" onclick="A.addOne()">加入</button>
+  </div>
+  <h2>批次匯入（講義上背不起來的內容）</h2>
+  <div class="panel">
+    <p class="small muted" style="margin-top:0">每行一張：<code>章節,正面,背面,口訣</code>（逗號或 Tab 分隔；口訣可省略；章節可寫名稱如「氣候」，寫不出來就留空＝我的卡片）。可直接從 Excel／Google 試算表複製貼上。</p>
+    <textarea id="imp" placeholder="氣候,焚風形成條件？,氣流越山後在背風坡下沉增溫、變乾,背風下沉乾熱&#10;,我的重點,答案"></textarea>
+    <button class="btn primary block" style="margin-top:10px" onclick="A.importCSV()">匯入</button>
+    <p class="small muted">自訂卡片只存在這台裝置的瀏覽器，不會上傳。目前 ${S.custom.length} 張。</p>
+  </div>
+  <h2>備份</h2>
+  <div class="panel opts" style="margin-top:0">
+    <button class="btn block" onclick="A.exportAll()">匯出進度＋自訂卡片（JSON）</button>
+    <label class="btn block">匯入備份檔<input type="file" accept=".json,application/json" style="display:none" onchange="A.importAll(this.files[0])"></label>
+    <button class="btn block r0" onclick="A.reset()">清除所有學習紀錄</button>
+  </div>
+  <p class="small muted">本 App 的內建內容依高中地理（108 課綱）學測範圍原創撰寫，章節安排可搭配任一版本總複習講義使用；非任何出版社官方產品。</p>`;
+}
+function setSetting(k,v){ S.settings[k]=v; save(); toast('已儲存'); }
+function resolveCh(s){
+  s = (s||'').trim(); if(!s) return 'mine';
+  const cs_ = DATA.chapters;
+  const hit = cs_.find(c=>c.id===s) || cs_.find(c=>c.name===s) || cs_.find(c=>c.name.includes(s)||s.includes(c.name)) || cs_.find(c=>(c.alias||[]).some(a=>s.includes(a)));
+  return hit ? hit.id : 'mine';
+}
+function addCustom(ch,q,a,tip){
+  const c = {id:'my-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6), ch, q, a, my:true};
+  if(tip) c.tip = tip; S.custom.push(c); cardIndex=null;
+}
+function addOne(){
+  const q=document.getElementById('nc_q').value.trim(), a=document.getElementById('nc_a').value.trim();
+  if(!q||!a) return toast('正面和背面都要填');
+  addCustom(document.getElementById('nc_ch').value, q, a, document.getElementById('nc_t').value.trim());
+  save(); toast('已加入'); viewSettings();
+}
+function parseCSV(text){
+  const rows=[]; const lines = text.replace(/\r/g,'').split('\n');
+  for(const line of lines){
+    if(!line.trim()) continue;
+    const delim = line.includes('\t') ? '\t' : ',';
+    const out=[]; let cur='', inq=false;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(inq){ if(ch==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else inq=false; } else cur+=ch; }
+      else if(ch==='"' && cur==='') inq=true;
+      else if(ch===delim){ out.push(cur); cur=''; }
+      else cur+=ch;
+    }
+    out.push(cur); rows.push(out.map(s=>s.trim()));
+  }
+  return rows;
+}
+function importCSV(){
+  const rows = parseCSV(document.getElementById('imp').value); let n=0;
+  rows.forEach(r=>{ if(r.length===2) r=['',r[0],r[1]]; if(r[1]&&r[2]){ addCustom(resolveCh(r[0]), r[1], r[2], r[3]||''); n++; } });
+  if(!n) return toast('沒有讀到有效的行（至少要有 正面,背面）');
+  save(); toast(`已匯入 ${n} 張`); viewSettings();
+}
+function exportAll(){
+  const blob = new Blob([JSON.stringify({app:'gsatgeo',v:1,date:new Date().toISOString(),state:S},null,1)],{type:'application/json'});
+  const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='地理衝刺卡備份-'+ymd()+'.json'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+function importAll(file){
+  if(!file) return; const fr = new FileReader();
+  fr.onload = () => { try{ const d=JSON.parse(fr.result); if(d.app!=='gsatgeo'||!d.state) throw 0;
+      if(!confirm('用備份覆蓋目前的進度？')) return;
+      S = Object.assign(defaults(), d.state); S.settings=Object.assign(defaults().settings, d.state.settings||{}); cardIndex=null; save(); toast('已還原'); route();
+    }catch(e){ toast('不是有效的備份檔'); } };
+  fr.readAsText(file);
+}
+function reset(){ if(confirm('確定清除所有學習紀錄？（自訂卡片會保留）')){ const keep=S.custom, st=S.settings; S=defaults(); S.custom=keep; S.settings=st; save(); toast('已清除'); route(); } }
+function delCustom(id){ if(!confirm('刪除這張自訂卡片？')) return; S.custom=S.custom.filter(c=>c.id!==id); delete S.cards[id]; cardIndex=null; save(); route(); }
+function toggleHide(on){ document.getElementById('browse').classList.toggle('hide', on); }
+
+/* ---------- router ---------- */
+function route(){
+  const p = location.hash.replace(/^#\/?/,'').split('/');
+  window.scrollTo(0,0);
+  switch(p[0]){
+    case '': return viewHome();
+    case 'chapter': return viewChapter(p[1]);
+    case 'browse': return viewBrowse(p[1]);
+    case 'review':
+      if(p[1]==='go') return viewReview();
+      if(p[1]){ startReview(p[1], p[2]);
+        if(!session.queue.length){ session=null; toast('目前沒有需要複習的卡片 👍'); history.replaceState(null,'','#/review'); return viewReview(); }
+        history.replaceState(null,'','#/review/go'); return viewReview(); }
+      if(session && !session.queue.length) session = null;
+      return viewReview();
+    case 'quiz':
+      if(p[1] && p[1]!=='go'){ startQuiz(p[1], p[2]); history.replaceState(null,'','#/quiz/go'); if(!quiz.qs.length){ toast('沒有題目'); quiz=null; } return viewQuiz(); }
+      if(p[1]==='go') return viewQuiz();
+      return quiz && quiz.i<quiz.qs.length ? viewQuiz() : (quiz=null, viewQuizHome());
+    case 'wrong': return viewWrong();
+    case 'settings': return viewSettings();
+    default: return viewHome();
+  }
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', e=>{
+  if(e.target.matches('input,textarea,select')) return;
+  const h = location.hash;
+  if(h.startsWith('#/review') && session && session.queue.length){
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); }
+    else if(session.flipped && '123'.includes(e.key)) rate(+e.key-1);
+  } else if(h.startsWith('#/quiz') && quiz && quiz.i<quiz.qs.length){
+    const q = qById(quiz.qs[quiz.i]);
+    if(quiz.answered){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); next(); } }
+    else if(q.type==='mc' && '1234'.includes(e.key)) answer(+e.key-1);
+    else if(q.type==='mc' && 'abcdABCD'.includes(e.key)&&e.key.length===1) answer('abcd'.indexOf(e.key.toLowerCase()));
+    else if(q.type==='tf' && (e.key==='o'||e.key==='1')) answer(true);
+    else if(q.type==='tf' && (e.key==='x'||e.key==='2')) answer(false);
+  }
+});
+
+window.A = {flip, rate, answer, answerFill, answerMatch, override, next, search, toggleHide,
+  set:setSetting, addOne, importCSV, exportAll, importAll, reset, delCustom,
+  endSession(){ session=null; }, endQuiz(){ quiz=null; }};
+route();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
